@@ -57,6 +57,12 @@ class WindowGui:
         self.listboxSearch = tk.Listbox(frameSearch, width=60)
         self.listboxSearch.grid(row=3, column=0, columnspan=3)
         self.listboxSearch.bind("<<ListboxSelect>>",self.onClick_playerSelect)
+        #Current Date Label
+        self.labelDateTitle = tk.Label(frameSearch,text="Current Date:")
+        self.labelDateTitle.grid(row=4,column=0)
+        #Current Date
+        self.labelDate = tk.Label(frameSearch)
+        self.labelDate.grid(row=4,column=1,columnspan=2)
         #Bulk Frame
         BULK_WIDTH = 400
         BULK_HEIGHT = 200
@@ -111,12 +117,9 @@ class WindowGui:
         print("Size of List: {}".format(len(self.novaNameSearchList)))
     
     def loadData(self):
-        #Get Todays Date
-        global date
-        todayDate = date.today()
-        self.todayDatetime = datetime(todayDate.year,todayDate.month,todayDate.day)
-        
         # Initialize Date
+        self.setDate()
+
         self.filePathCurrent = os.getcwd() + "\\res"
         
         if self.entryNovaFile.get() == "":
@@ -291,6 +294,13 @@ class WindowGui:
         date_string = saved_date.strftime("%m/%d/%Y")
         return date_string
 
+    def setDate(self):
+        #Get Todays Date
+        global date
+        todayDate = date.today()
+        self.todayDatetime = datetime(todayDate.year,todayDate.month,todayDate.day)
+        txtDate = str(todayDate.month) + "/" + str(todayDate.day) + "/" + str(todayDate.year)
+        self.labelDate.config(text=txtDate)
     def onClick_Check(self):
         self.loadData()
         self.createNovaSearchList()
